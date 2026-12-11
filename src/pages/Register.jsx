@@ -27,7 +27,7 @@ function Register() {
       <section>
         <div className="container">
           <Form fields={fields} button="Sign Up" success="Your account was created successfully." onSubmit={register} />
-          <p className="small">Already have an account? <Link to="/login">Login</Link></p>
+          <p className="small form-note">Already have an account? <Link to="/login">Login</Link></p>
         </div>
       </section>
     </>

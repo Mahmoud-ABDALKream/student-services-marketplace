@@ -577,3 +577,150 @@ footer a {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- centered layout ---------- */
+h2 {
+  display: block;
+  text-align: center;
+  border-bottom: none;
+  margin-bottom: 26px;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--lime);
+  border-radius: 2px;
+  margin: 8px auto 0;
+}
+
+.page-title {
+  text-align: center;
+  padding: 42px 0;
+  background: linear-gradient(135deg, #e8f5f6, #cfe9ec);
+  border-bottom: 4px solid var(--teal);
+}
+
+.page-title h1 {
+  font-size: 34px;
+}
+
+.page-title p {
+  font-size: 16px;
+}
+
+/* cards: flex so the last row is centered too */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+}
+
+.grid .card {
+  flex: 0 1 270px;
+  align-items: center;
+  text-align: center;
+}
+
+#catList .card {
+  flex-basis: 195px;
+}
+
+.card .tag {
+  align-self: center;
+}
+
+.card .btn {
+  width: 100%;
+}
+
+.card .avatar {
+  margin: 0 auto;
+}
+
+/* forms and boxes in the middle */
+form {
+  margin: 0 auto;
+  border-top: 5px solid var(--teal);
+  padding: 30px;
+}
+
+.success {
+  margin: 20px auto 0;
+  text-align: center;
+}
+
+.form-note {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.search-bar {
+  max-width: 800px;
+  margin: 0 auto 15px;
+}
+
+#count {
+  text-align: center;
+}
+
+.narrow {
+  max-width: 850px;
+}
+
+.details-layout {
+  margin: 0 auto;
+}
+
+.details-box,
+.contact-box {
+  text-align: center;
+}
+
+.details-box .tag {
+  display: inline-block;
+}
+
+.contact-box .avatar {
+  margin: 0 auto;
+}
+
+.center {
+  text-align: center;
+}
+
+.center-box {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+details {
+  max-width: 750px;
+  margin: 0 auto 12px;
+}
+
+summary {
+  font-size: 17px;
+}
+
+@media (max-width: 600px) {
+  .grid .card,
+  #catList .card {
+    flex: 1 1 100%;
+  }
+
+  .page-title {
+    padding: 30px 0;
+  }
+
+  .page-title h1 {
+    font-size: 26px;
+  }
+
+  form {
+    padding: 20px;
+  }
+}

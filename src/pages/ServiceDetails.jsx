@@ -8,8 +8,8 @@ function ServiceDetails() {
 
   return (
     <section>
-      <div className="container">
-        <p><Link to="/services">&larr; Back to services</Link></p>
+      <div className="container narrow">
+        <p className="center"><Link to="/services">&larr; Back to services</Link></p>
         <br />
 
         {loading && <p>Loading...</p>}

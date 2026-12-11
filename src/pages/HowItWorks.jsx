@@ -29,7 +29,7 @@ function HowItWorks() {
 
           <br />
           <h2>Want to offer a service?</h2>
-          <p>Create an account, then fill in the offer form. <Link to="/register">Sign up</Link> or <Link to="/offer-service">offer a service</Link>.</p>
+          <p className="center">Create an account, then fill in the offer form. <Link to="/register">Sign up</Link> or <Link to="/offer-service">offer a service</Link>.</p>
         </div>
       </section>
     </>

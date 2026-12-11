@@ -23,7 +23,7 @@ function Login({ user }) {
       <section>
         <div className="container">
           <Form fields={fields} button="Login" success="Login successful. Welcome back!" onSubmit={login} />
-          <p className="small">No account? <Link to="/register">Sign up here</Link></p>
+          <p className="small form-note">No account? <Link to="/register">Sign up here</Link></p>
         </div>
       </section>
     </>
