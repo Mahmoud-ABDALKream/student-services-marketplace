@@ -15,10 +15,12 @@ import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
+import Admin from "./pages/Admin.jsx";
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(undefined); // undefined = still checking, null = logged out
+  const [isAdmin, setIsAdmin] = useState(null);
   const location = useLocation();
 
   // keep the logged in user in state
@@ -29,6 +31,19 @@ function App() {
     });
     return () => data.subscription.unsubscribe();
   }, []);
+
+  // check if the logged in user is in the admins table
+  useEffect(() => {
+    if (!user) {
+      setIsAdmin(user === null ? false : null);
+      return;
+    }
+    supabase
+      .from("admins")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .then(({ data }) => setIsAdmin(!!data && data.length > 0));
+  }, [user]);
 
   // close the menu and go to the top when the page changes
   useEffect(() => {
@@ -58,8 +73,11 @@ function App() {
             <NavLink to="/faq">FAQ</NavLink>
             <NavLink to="/about">About</NavLink>
             <NavLink to="/contact">Contact</NavLink>
+            {isAdmin && <NavLink to="/admin">Admin</NavLink>}
             {user ? (
-              <button onClick={() => supabase.auth.signOut()}>Logout</button>
+              <button onClick={() => supabase.auth.signOut()}>
+                Logout {user.user_metadata?.name ? "(" + user.user_metadata.name + ")" : ""}
+              </button>
             ) : (
               <>
                 <NavLink to="/login">Login</NavLink>
@@ -84,6 +102,7 @@ function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/login" element={<Login user={user} />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/admin" element={<Admin user={user} isAdmin={isAdmin} />} />
       </Routes>
 
       <footer>

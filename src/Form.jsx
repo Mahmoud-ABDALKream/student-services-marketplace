@@ -16,7 +16,7 @@ function checkField(field, value, values) {
 function Form({ fields, button, success, onSubmit, initial = {} }) {
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState({});
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState("");
   const [serverError, setServerError] = useState("");
 
   function handleChange(e) {
@@ -25,7 +25,7 @@ function Form({ fields, button, success, onSubmit, initial = {} }) {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    setDone(false);
+    setDone("");
     setServerError("");
 
     const newErrors = {};
@@ -36,12 +36,13 @@ function Form({ fields, button, success, onSubmit, initial = {} }) {
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) return;
 
-    const error = await onSubmit(values);
-    if (error) {
-      setServerError(error.message);
+    const result = await onSubmit(values);
+    if (result && result.message) {
+      setServerError(result.message);
     } else {
       setValues({});
-      setDone(true);
+      // onSubmit can return its own success text
+      setDone(typeof result === "string" ? result : success);
     }
   }
 
@@ -83,7 +84,7 @@ function Form({ fields, button, success, onSubmit, initial = {} }) {
         <button className="btn" type="submit">{button}</button>
       </form>
 
-      {done && <div className="success">{success}</div>}
+      {done && <div className="success">{done}</div>}
       {serverError && <div className="success fail">Error: {serverError}</div>}
     </>
   );

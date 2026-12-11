@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../supabase.js";
 import PageTitle from "../PageTitle.jsx";
 import Form from "../Form.jsx";
@@ -8,15 +8,30 @@ const fields = [
   { name: "password", label: "Password", type: "password" },
 ];
 
-async function login(v) {
-  const { error } = await supabase.auth.signInWithPassword({
-    email: v.email,
-    password: v.password,
-  });
-  return error;
-}
-
 function Login({ user }) {
+  const navigate = useNavigate();
+
+  async function login(v) {
+    const { error } = await supabase.auth.signInWithPassword({
+      email: v.email,
+      password: v.password,
+    });
+
+    if (error) {
+      if (error.message === "Invalid login credentials") {
+        return { message: "Wrong email or password." };
+      }
+      if (error.message === "Email not confirmed") {
+        return { message: "Please confirm your email first. Check your inbox." };
+      }
+      return error;
+    }
+
+    // go to the home page after login
+    setTimeout(() => navigate("/"), 1200);
+    return null;
+  }
+
   return (
     <>
       <PageTitle title="Login" text={user ? "You are logged in as " + user.email : ""} />
